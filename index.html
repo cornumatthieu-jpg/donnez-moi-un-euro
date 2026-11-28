@@ -127,6 +127,10 @@
     .wall-list{overflow:visible}
   }
 
+  .hint{width:calc(50% - 5px); display:flex; flex-direction:column; align-items:center; gap:0; font-size:12.5px; font-weight:600; color:var(--coral); margin-bottom:-4px}
+  .hint .hint-arrow{font-size:22px; line-height:1; animation:bounceArrow 1.1s ease-in-out infinite}
+  @keyframes bounceArrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+
   ::-webkit-scrollbar{width:0;height:0}
 </style>
 </head>
@@ -146,6 +150,7 @@
       <p class="sub">sans motif particulier, juste parce que tu es sympa</p>
       <div class="spacer">
         <div class="total-row"><b id="totalLabel">0 €</b><span>récoltés par des gens sympas</span></div>
+        <div class="hint"><span>1 € suffit</span><span class="hint-arrow">↓</span></div>
         <div class="grid2">
           <button class="btn btn-dark" data-pick="1">1 €</button>
           <button class="btn btn-accent" data-pick="2">2 €</button>
