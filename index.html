@@ -117,6 +117,16 @@
     .topbar{padding-top:16px}
   }
 
+  /* Écrans courts ou zoomés : la page entière défile */
+  @media (max-height:900px){
+    html,body{height:auto; min-height:100%; overflow-y:auto}
+    body{height:auto; min-height:100dvh; align-items:flex-start}
+    .app{height:auto; min-height:100dvh; overflow:visible}
+    .card{flex:none; min-height:560px; overflow:visible}
+    .screen{flex:none; overflow:visible; padding-bottom:8px}
+    .wall-list{overflow:visible}
+  }
+
   ::-webkit-scrollbar{width:0;height:0}
 </style>
 </head>
