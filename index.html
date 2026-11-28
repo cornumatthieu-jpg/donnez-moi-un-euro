@@ -16,13 +16,6 @@
     --coral:#C8452B; --white:#fff; --line:rgba(23,21,15,.1); --line-dark:rgba(243,238,228,.2);
     --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Instrument Sans',system-ui,sans-serif;
   }
-  :root:not([data-theme="light"]){ /* deliberately dark brand look, kept for viewer dark-mode too */
-    --bg-outer-a:#2E2A23; --bg-outer-b:#1A1814;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){ --bg-outer-a:#2E2A23; --bg-outer-b:#1A1814; }
-  }
-  :root[data-theme="dark"]{ --bg-outer-a:#2E2A23; --bg-outer-b:#1A1814; }
 
   *{box-sizing:border-box}
   html,body{height:100%; overflow:hidden}
@@ -110,6 +103,7 @@
   .donor .amt{font-family:var(--display); font-weight:800; font-size:14px; color:var(--coral)}
   .donor .msg{font-size:12.5px; line-height:1.4; color:var(--card-text-soft); margin-top:1px}
   .donor .time{margin-top:2px; font-size:11px; color:var(--card-text-softer)}
+  .donor .fake{margin-left:6px; padding:1px 6px; border-radius:6px; background:#E8E0D1; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--card-text-soft)}
 
   .tabs{display:flex; gap:6px; padding:8px 16px 14px; background:var(--card); border-top:1px solid var(--line); border-radius:0 0 26px 26px}
   .tab{flex:1; border:none; cursor:pointer; padding:10px; border-radius:13px; font-family:var(--body); font-size:13px; font-weight:600; background:transparent; color:var(--card-text-soft)}
@@ -203,14 +197,14 @@
 <script>
 (function(){
   // ------- À remplir dès que les liens sont prêts -------
-  const WERO_PHONE = "";          // ex: "06 12 34 56 78"
+  const WERO_PHONE = "06 18 42 71 16";          // ex: "06 12 34 56 78"
   // -------------------------------------------------------
 
   const $ = (s, r) => (r||document).querySelector(s);
   const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
 
   const STORE_KEY = "dmue_state_v1";
-  let state = { total: 11, donors: [], amount: 1 };
+  let state = { total: 0, donors: [], amount: 1 };
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (saved) state = Object.assign(state, saved);
@@ -261,13 +255,13 @@
       {initial:"S", name:"Sofia", amount:"1 €", msg:"C'est moins cher qu'un café et ça m'a plus amusé.", time:"il y a 2 h"},
       {initial:"A", name:"Anonyme", amount:"2 €", msg:"Ne me remercie pas.", time:"il y a 3 h"}
     ];
-    const donors = state.donors.concat(seed);
+    const donors = state.donors.concat(seed.map(s => Object.assign({fake:true}, s)));
     const totalPeople = state.donors.length + seed.length;
     $("#donorCountLabel").textContent = totalPeople + " personne" + (totalPeople>1?"s":"") + " sympa" + (totalPeople>1?"s":"") + " · " + state.total.toLocaleString("fr-FR") + " € au total";
     donors.forEach(d => {
       const el = document.createElement("div");
       el.className = "donor";
-      el.innerHTML = '<div class="init">'+d.initial+'</div><div class="body"><div class="row"><span class="name">'+d.name+'</span><span class="amt">'+d.amount+'</span></div><div class="msg">'+(d.msg||"Sans commentaire.")+'</div><div class="time">'+d.time+'</div></div>';
+      el.innerHTML = '<div class="init">'+d.initial+'</div><div class="body"><div class="row"><span class="name">'+d.name+'</span><span class="amt">'+d.amount+'</span></div><div class="msg">'+(d.msg||"Sans commentaire.")+'</div><div class="time">'+d.time+(d.fake?'<span class="fake">fictif</span>':'')+'</div></div>';
       list.appendChild(el);
     });
   }
@@ -291,7 +285,7 @@
     const box = $("#weroBox");
     if (!WERO_PHONE) return;
     box.classList.add("open");
-    box.innerHTML = "Ouvre l'appli de ta banque, choisis <b>Wero</b> \u2192 demande / envoi d'argent, et envoie "+state.amount+" € au numéro ci-dessous.<div class='copy-row'><input id='weroPhoneVal' readonly value='"+WERO_PHONE+"'><button id='copyWero'>Copier</button></div>";
+    box.innerHTML = "Ouvre l'appli de ta banque, choisis <b>Wero</b> → demande / envoi d'argent, et envoie "+state.amount+" € au numéro ci-dessous.<div class='copy-row'><input id='weroPhoneVal' readonly value='"+WERO_PHONE+"'><button id='copyWero'>Copier</button></div>";
     $("#copyWero").addEventListener("click", () => {
       navigator.clipboard && navigator.clipboard.writeText(WERO_PHONE).catch(()=>{});
       $("#copyWero").textContent = "Copié !";
