@@ -239,7 +239,7 @@
   const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
 
   const STORE_KEY = "dmue_state_v1";
-  let state = { total: 0, donors: [], amount: 1 };
+  let state = { total: 11, donors: [], amount: 1 };
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (saved) state = Object.assign(state, saved);
