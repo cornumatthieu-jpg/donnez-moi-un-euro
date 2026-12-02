@@ -185,11 +185,6 @@
         <div class="go">›</div>
       </div>
       <div class="wero-box" id="weroBox"></div>
-
-      <div class="spacer">
-        <button class="btn btn-accent" id="confirmBtn" style="font-size:16px;padding:17px 0">J'ai envoyé les {{amount}} € ✓</button>
-        <p class="confirm-note">Compteur basé sur l'honneur : aucun paiement n'est vérifié automatiquement par cette page.</p>
-      </div>
     </div>
 
     <!-- THANKS -->
@@ -260,7 +255,6 @@
 
   function renderPay(){
     $("#amountLabel").textContent = state.amount + " €";
-    $("#confirmBtn").textContent = "J'ai envoyé les " + state.amount + " € ✓";
 
     if (WERO_LINK) {
       $("#weroDesc").textContent = "Virement instantané, sans frais";
@@ -321,12 +315,6 @@
     if (!WERO_LINK) return;
     box.classList.add("open");
     box.innerHTML = "Appuie sur le bouton, saisis <b>"+state.amount+" €</b> dans Wero, et envoie.<a class='wero-go' href='"+WERO_LINK+"' target='_blank' rel='noopener'>Payer "+state.amount+" € avec Wero</a><div class='wero-qr'><div class='wero-qr-img'>"+WERO_QR+"</div><span>Sur ordinateur : scanne ce code avec ton téléphone.</span></div>";
-  });
-
-  $("#confirmBtn").addEventListener("click", () => {
-    state.total += state.amount;
-    persist();
-    go("thanks");
   });
 
   $("#publishBtn").addEventListener("click", () => {
